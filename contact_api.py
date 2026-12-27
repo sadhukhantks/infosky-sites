@@ -1,7 +1,7 @@
 """Website server for Infosky Global ERP: serves index.html and receives queries and feedback.
 
 Install:  uv pip install fastapi uvicorn sqlalchemy pymysql
-Run:      uvicorn contact_api:app --host 127.0.0.1 --port 8010 --proxy-headers
+Run:      uvicorn contact_api:app --host 127.0.0.1 --port 8025 --proxy-headers
 
 Environment variables:
   DATABASE_URL   mysql+pymysql://user:password@localhost/dbname   (URL-encode special characters)
@@ -10,7 +10,7 @@ Environment variables:
   NOTIFY_TO      where alerts go; defaults to SMTP_USER (optional)
 
 The table site_messages is created on first start. Every message is saved there
-even if the email alert fails. In Nginx, proxy the site to port 8010 and set:
+even if the email alert fails. In Nginx, proxy the site to port 8025 and set:
   proxy_set_header X-Forwarded-For $remote_addr;
 """
 import logging
